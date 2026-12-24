@@ -55,7 +55,7 @@ test('the password opens it, logging out closes it for good', async () => {
   for (const path of ['/', '/plan', '/entries/abc']) {
     const app = await get(path, cookie);
     assert.equal(app.headers.get('x-hisab'), 'app', path);
-    assert.equal(app.headers.get('cache-control'), 'no-store');
+    assert.equal(app.headers.get('cache-control'), 'no-store, no-transform');
     assert.match(await app.text(), /THE APP/);
   }
   const script = await get('/assets/app-1234.js', cookie);

@@ -17,7 +17,9 @@ const HEADERS = { ...headers(), 'x-robots-tag': 'noindex, nofollow' };
 
 /** The form of the login: a name and a password of 200 characters, also when every one of them needs nine bytes. */
 const LOGIN = 4_000;
-const HTML = { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } as const;
+/** no-transform: Cloudflare can put its own analytics script into a page on the way, and nothing of others belongs here. */
+const PAGE = 'no-store, no-transform';
+const HTML = { 'content-type': 'text/html; charset=utf-8', 'cache-control': PAGE } as const;
 const empty = (status: number): Response => new Response(null, { status, headers: { 'cache-control': 'no-store' } });
 const json = (data: unknown): Response => Response.json(data, { headers: { 'cache-control': 'no-store' } });
 const page = (say: Parameters<typeof loginPage>[0], status: number): Response => new Response(loginPage(say), { status, headers: HTML });
@@ -98,7 +100,7 @@ const answer = async (request: Request, env: Env): Promise<Response> => {
   if (HASHED.test(path)) return file(request, env, path, 'private, max-age=31536000, immutable');
   if (!isPage(path)) return file(request, env, path, 'no-cache');
   // Every other address is a page of the app. The header tells the service worker that this really is the app
-  const app = await file(request, env, '/', 'no-store');
+  const app = await file(request, env, '/', PAGE);
   app.headers.set('x-hisab', 'app');
   return app;
 };

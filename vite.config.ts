@@ -59,7 +59,8 @@ const open = (): Plugin => ({
       Object.entries(list)
         .map(([k, v]) => `  ${k}: ${v}`)
         .join('\n');
-    const source = `/*\n${rules({ ...headers({ framed: true }), 'x-hisab': 'app' })}\n/assets/*\n${rules({ 'cache-control': 'public, max-age=31536000, immutable' })}\n`;
+    // no-transform: Cloudflare can put its own analytics script into a page on the way. Files in assets take the line back first
+    const source = `/*\n${rules({ ...headers({ framed: true }), 'x-hisab': 'app', 'cache-control': 'public, max-age=0, must-revalidate, no-transform' })}\n/assets/*\n  ! cache-control\n${rules({ 'cache-control': 'public, max-age=31536000, immutable' })}\n`;
     this.emitFile({ type: 'asset', fileName: '_headers', source });
     if (existsSync('web/share.png')) this.emitFile({ type: 'asset', fileName: 'share.png', source: readFileSync('web/share.png') });
   },
