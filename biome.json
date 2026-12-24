@@ -1,0 +1,48 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "files": {
+    "includes": [
+      "**",
+      "!dist",
+      "!.shots",
+      "!public",
+      "!test-results",
+      "!playwright-report",
+      "!.wrangler",
+      "!package-lock.json",
+      "!src/kit/icons.ts",
+      "!scripts/icons.mjs",
+      "!**/wrangler.jsonc",
+      "!hisab.config.json",
+      "!.public"
+    ]
+  },
+  "formatter": {
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 180
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "single"
+    }
+  },
+  "linter": {
+    "rules": {
+      "preset": "recommended",
+      "a11y": {
+        "useGenericFontNames": "off"
+      },
+      "complexity": {
+        "noImportantStyles": "off",
+        "useMathMinMax": "off"
+      },
+      "style": {
+        "noDescendingSpecificity": "off"
+      },
+      "suspicious": {
+        "noApproximativeNumericConstant": "off"
+      }
+    }
+  }
+}

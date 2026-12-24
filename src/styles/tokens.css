@@ -1,0 +1,277 @@
+/*
+  Every colour, size and time of the app. Nothing outside this file writes a colour or a shadow by hand.
+  PLAN/02_DESIGN.md explains each one.
+*/
+@font-face {
+  font-family: Anek;
+  src: url("/fonts/anek.woff2") format("woff2");
+  font-weight: 100 800;
+  font-stretch: 75% 125%;
+  font-display: block;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+2122, U+2191, U+2193, U+2212, U+2215;
+}
+@font-face {
+  font-family: Anek;
+  src: url("/fonts/anek-rupee.woff2") format("woff2");
+  font-weight: 100 800;
+  font-stretch: 75% 125%;
+  font-display: block;
+  unicode-range: U+0100-02BA, U+20A0-20C0;
+}
+
+:root {
+  color-scheme: light;
+  /* Surfaces */
+  --page: #eff0f4;
+  --card: #ffffff;
+  --well: #f4f5f8;
+  --line: #e3e5eb;
+  /* Ink */
+  --ink: #0d0f14;
+  --ink-2: #5a5e6a;
+  --ink-3: #a3a7b3;
+  /* The one strong control: black on light, white on dark */
+  --act: #0d0f14;
+  --on-act: #ffffff;
+  /* Meaning. Always with a word or a sign, never alone */
+  --in: #08744a;
+  --calm: #1a4be0;
+  --careful: #a94205;
+  --over: #be1241;
+  --calm-soft: #e6ecfd;
+  --careful-soft: #fdeadc;
+  --over-soft: #fde5ea;
+  /* Charts */
+  --mark: #1a4be0;
+  --mark-soft: #d6e0fc;
+  --before: #949aaa;
+  /* Category discs: one lightness and strength, only the hue turns */
+  --disc-l: 94%;
+  --disc-c: 0.045;
+  --glyph-l: 46%;
+  --glyph-c: 0.15;
+  /* Shadows */
+  --shadow-card: 0 1px 2px rgb(13 15 20 / 0.04);
+  --shadow-float: 0 1px 2px rgb(13 15 20 / 0.06), 0 12px 32px -8px rgb(13 15 20 / 0.18);
+  --shadow-sheet: 0 -12px 48px rgb(13 15 20 / 0.16);
+  --shade: rgb(13 15 20 / 0.42);
+
+  /* Space: steps of 4 */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 20px;
+  --s6: 24px;
+  --s8: 32px;
+  --s10: 40px;
+  --side: 16px;
+  --pad: 20px;
+  --top: max(env(safe-area-inset-top), 14px);
+  --bottom: max(env(safe-area-inset-bottom), 14px);
+  --wide: 480px;
+
+  /* Corners: inside = outside minus the space between */
+  --r-hero: 36px;
+  --r-card: 28px;
+  --r-tile: 20px;
+  --r-key: 18px;
+  --r-disc: 15px;
+  --r-full: 999px;
+
+  /* Sizes */
+  --tap: 44px;
+  --round: 46px;
+  --disc: 44px;
+  --row: 68px;
+  --key: 58px;
+  --bar: 66px;
+  --add: 58px;
+
+  /* Motion */
+  --out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --spring: linear(0, 0.36 9%, 0.77 20%, 0.96 29%, 1.04 38%, 1.05 46%, 1.01 65%, 1);
+  --quick: 140ms;
+  --move: 320ms;
+  --slow: 700ms;
+}
+:root[data-look="dark"] {
+  color-scheme: dark;
+  --page: #090a0d;
+  --card: #15171c;
+  --well: #1e2027;
+  --line: #272a32;
+  --ink: #f4f5f8;
+  --ink-2: #a2a6b3;
+  --ink-3: #5c606c;
+  --act: #f4f5f8;
+  --on-act: #0d0f14;
+  --in: #4fd39a;
+  --calm: #82a6ff;
+  --careful: #ff9f5a;
+  --over: #ff7d93;
+  --calm-soft: #17234a;
+  --careful-soft: #3a2011;
+  --over-soft: #3d1520;
+  --mark: #5b87ff;
+  --mark-soft: #1e2c55;
+  --before: #6b7080;
+  --disc-l: 29%;
+  --disc-c: 0.06;
+  --glyph-l: 82%;
+  --glyph-c: 0.12;
+  --shadow-card: inset 0 0 0 1px rgb(255 255 255 / 0.04);
+  --shadow-float: inset 0 0 0 1px rgb(255 255 255 / 0.07), 0 16px 40px -8px rgb(0 0 0 / 0.7);
+  --shadow-sheet: 0 -12px 48px rgb(0 0 0 / 0.6);
+  --shade: rgb(0 0 0 / 0.6);
+}
+
+/* The first moment, before the app says which look it is */
+@media (prefers-color-scheme: dark) {
+  html:not([data-look]) {
+    background: #090a0d;
+  }
+}
+
+/* Hue of a category */
+[data-hue="coral"] {
+  --h: 28;
+}
+[data-hue="amber"] {
+  --h: 72;
+}
+[data-hue="lime"] {
+  --h: 118;
+}
+[data-hue="green"] {
+  --h: 155;
+}
+[data-hue="teal"] {
+  --h: 198;
+}
+[data-hue="blue"] {
+  --h: 258;
+}
+[data-hue="violet"] {
+  --h: 300;
+}
+[data-hue="pink"] {
+  --h: 350;
+}
+[data-hue="grey"] {
+  --h: 270;
+  --disc-c: 0.008;
+  --glyph-c: 0.02;
+}
+
+/* The silk of the card */
+[data-mood="calm"] {
+  --silk: url("/silk/calm.webp");
+  --silk-flat: #123aa8;
+  --glow: rgb(26 75 224 / 0.45);
+}
+[data-mood="careful"] {
+  --silk: url("/silk/careful.webp");
+  --silk-flat: #9a3a08;
+  --glow: rgb(217 79 8 / 0.42);
+}
+[data-mood="over"] {
+  --silk: url("/silk/over.webp");
+  --silk-flat: #8a0a30;
+  --glow: rgb(184 13 60 / 0.42);
+}
+[data-mood="payday"] {
+  --silk: url("/silk/payday.webp");
+  --silk-flat: #045c51;
+  --glow: rgb(4 121 106 / 0.42);
+}
+
+/*
+  Type. Anek Latin by Ek Type, Mumbai. One family, two voices:
+  numbers and headings are wide (125, 118), words are normal (100). Big numbers are light, small ones are firm.
+*/
+.hero,
+.xl,
+.num,
+.title,
+.sum {
+  font-variant-numeric: lining-nums;
+  white-space: nowrap;
+}
+.hero {
+  font-size: 92px;
+  line-height: 0.92;
+  font-weight: 340;
+  font-stretch: 125%;
+  letter-spacing: -0.022em;
+}
+.xl {
+  font-size: 66px;
+  line-height: 1;
+  font-weight: 340;
+  font-stretch: 125%;
+  letter-spacing: -0.02em;
+}
+.num {
+  font-size: 36px;
+  line-height: 1.1;
+  font-weight: 400;
+  font-stretch: 125%;
+  letter-spacing: -0.015em;
+}
+.title {
+  font-size: 34px;
+  line-height: 1.1;
+  font-weight: 560;
+  font-stretch: 120%;
+  letter-spacing: -0.015em;
+}
+.head {
+  font-size: 20px;
+  line-height: 1.2;
+  font-weight: 600;
+  font-stretch: 118%;
+  letter-spacing: -0.01em;
+}
+.row {
+  font-size: 17.5px;
+  line-height: 1.2;
+  font-weight: 520;
+}
+.sum {
+  font-size: 17.5px;
+  line-height: 1.2;
+  font-weight: 560;
+  font-stretch: 118%;
+  letter-spacing: -0.003em;
+}
+.body {
+  font-size: 16.5px;
+  line-height: 1.35;
+  font-weight: 440;
+}
+.label {
+  font-size: 15px;
+  line-height: 1.25;
+  font-weight: 460;
+  color: var(--ink-2);
+}
+.tiny {
+  font-size: 14px;
+  line-height: 1.2;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+/* Long amounts: `sizeOf` adds `long` from 8 signs on, `longer` from 10 on */
+.hero.long {
+  font-size: 64px;
+}
+.hero.longer {
+  font-size: 48px;
+}
+.xl.long {
+  font-size: 54px;
+}
+.xl.longer {
+  font-size: 42px;
+}

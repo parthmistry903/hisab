@@ -1,0 +1,524 @@
+/* The parts every screen is made of. PLAN/02_DESIGN.md says when to use which. */
+
+/* Top of a screen */
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  min-height: var(--round);
+  margin-bottom: var(--s4);
+}
+.round {
+  position: relative;
+  width: var(--round);
+  height: var(--round);
+  border-radius: var(--r-full);
+  display: grid;
+  place-items: center;
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+  flex: none;
+}
+.round.plain {
+  background: var(--well);
+  box-shadow: none;
+}
+.round .dot {
+  position: absolute;
+  top: 11px;
+  right: 12px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--over);
+  box-shadow: 0 0 0 2px var(--card);
+}
+
+/* Card and list */
+.card {
+  background: var(--card);
+  border-radius: var(--r-card);
+  padding: var(--pad);
+  box-shadow: var(--shadow-card);
+}
+.card.list {
+  padding: 6px var(--s4);
+}
+.section {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s3);
+  padding: var(--s6) var(--s1) var(--s3);
+}
+.section > .more {
+  font-size: 14.5px;
+  font-weight: 540;
+  color: var(--ink-2);
+  padding: 10px 4px;
+  margin: -10px -4px;
+  min-width: 44px;
+  text-align: right;
+}
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  min-height: var(--row);
+  width: 100%;
+  position: relative;
+}
+.item + .item::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 56px;
+  right: 0;
+  height: 1px;
+  background: var(--line);
+}
+.item .grow {
+  display: grid;
+  gap: 2px;
+}
+.disc {
+  width: var(--disc);
+  height: var(--disc);
+  border-radius: var(--r-disc);
+  display: grid;
+  place-items: center;
+  flex: none;
+  background: oklch(var(--disc-l) var(--disc-c) var(--h, 270));
+  color: oklch(var(--glyph-l) var(--glyph-c) var(--h, 270));
+}
+.disc.small {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+}
+.disc.face {
+  border-radius: 50%;
+  font-weight: 640;
+  font-size: 16px;
+}
+
+/* Buttons */
+.act {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s2);
+  width: 100%;
+  height: 58px;
+  border-radius: var(--r-full);
+  background: var(--act);
+  color: var(--on-act);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.act.soft {
+  background: var(--well);
+  color: var(--ink);
+}
+.act.danger {
+  background: var(--over-soft);
+  color: var(--over);
+}
+.act.short {
+  white-space: nowrap;
+  width: auto;
+  height: var(--tap);
+  padding: 0 18px;
+  font-size: 15px;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: var(--r-full);
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+  font-size: 15px;
+  font-weight: 540;
+  white-space: nowrap;
+  flex: none;
+}
+.pill.in-card {
+  background: var(--well);
+  box-shadow: none;
+}
+.pill[aria-pressed="true"],
+.pill.on {
+  background: var(--act);
+  color: var(--on-act);
+}
+.pill svg {
+  opacity: 0.75;
+}
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: var(--r-full);
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--well);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.tag.calm {
+  background: var(--calm-soft);
+  color: var(--calm);
+}
+.tag.careful {
+  background: var(--careful-soft);
+  color: var(--careful);
+}
+.tag.over {
+  background: var(--over-soft);
+  color: var(--over);
+}
+.shelf {
+  display: flex;
+  gap: var(--s2);
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin: 0 calc(var(--side) * -1);
+  padding: 2px var(--side);
+  scroll-padding: var(--side);
+}
+.shelf::-webkit-scrollbar {
+  display: none;
+}
+
+/* One of a few */
+.segment {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  padding: 4px;
+  border-radius: var(--r-full);
+  background: var(--well);
+  height: 48px;
+}
+.segment.on-page {
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+}
+.segment > i {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc((100% - 8px) / var(--n));
+  transform: translateX(calc(100% * var(--at)));
+  border-radius: var(--r-full);
+  background: var(--act);
+  transition: transform var(--move) var(--spring);
+}
+.segment > button {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  font-weight: 560;
+  color: var(--ink-2);
+  border-radius: var(--r-full);
+  transition: color var(--quick);
+}
+.segment > button[aria-checked="true"] {
+  color: var(--on-act);
+}
+
+/* A row of a form */
+.field {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  min-height: 58px;
+  width: 100%;
+  position: relative;
+}
+.field + .field::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--line);
+}
+.field > .label {
+  width: 92px;
+  flex: none;
+}
+.switch {
+  width: 52px;
+  height: 32px;
+  border-radius: 16px;
+  background: var(--ink-3);
+  position: relative;
+  transition: background var(--quick);
+  flex: none;
+}
+.switch::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+}
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.25);
+  transition: transform var(--move) var(--spring);
+}
+.switch[aria-checked="true"] {
+  background: var(--act);
+}
+.switch[aria-checked="true"]::after {
+  transform: translateX(20px);
+  background: var(--on-act);
+}
+
+/* One less, one more */
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: var(--s1);
+}
+.stepper > button {
+  width: var(--tap);
+  height: var(--tap);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--well);
+  flex: none;
+}
+.stepper > span {
+  min-width: 72px;
+  text-align: center;
+}
+
+/* A part of a limit */
+.meter {
+  height: 10px;
+  border-radius: 5px;
+  background: var(--mark-soft);
+  position: relative;
+}
+.meter > i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 5px;
+  background: var(--mark);
+  min-width: 10px;
+}
+.meter.near {
+  background: var(--careful-soft);
+}
+.meter.near > i {
+  background: var(--careful);
+}
+.meter.over {
+  background: var(--over-soft);
+}
+.meter.over > i {
+  background: var(--over);
+}
+/* Where the month stands today */
+.meter > b {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--ink);
+  box-shadow: 0 0 0 2px var(--card);
+}
+
+/* The bar at the bottom */
+.tabs {
+  position: fixed;
+  z-index: 5;
+  left: 50%;
+  bottom: calc(var(--bottom) - 2px);
+  transform: translateX(-50%);
+  width: min(100% - 32px, 398px);
+  height: var(--bar);
+  padding: 0 10px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 74px 1fr 1fr;
+  align-items: center;
+  border-radius: var(--r-full);
+  background: var(--card);
+  box-shadow: var(--shadow-float);
+}
+.tabs a {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  padding: 8px 0;
+  color: var(--ink-2);
+  font-size: 14px;
+  font-weight: 540;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+.tabs a[aria-current="page"] {
+  color: var(--ink);
+  font-weight: 640;
+}
+.tabs .add {
+  width: var(--add);
+  height: var(--add);
+  margin: auto;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--act);
+  color: var(--on-act);
+}
+/* What scrolls under the bar fades out before it */
+.tabs-fade {
+  position: fixed;
+  z-index: 4;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(var(--bottom) + var(--bar) + 22px);
+  pointer-events: none;
+  background: linear-gradient(to top, var(--page) 34%, transparent);
+}
+
+/* Sheet */
+.shade {
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+  background: var(--shade);
+  animation: fade 200ms both;
+}
+.sheet {
+  position: fixed;
+  z-index: 11;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-width: var(--wide);
+  margin: 0 auto;
+  max-height: calc(100dvh - var(--top) - 12px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 var(--pad) calc(var(--bottom) + 8px);
+  background: var(--card);
+  border-radius: var(--r-hero) var(--r-hero) 0 0;
+  box-shadow: var(--shadow-sheet);
+  animation: up var(--move) var(--out) both;
+}
+.sheet .handle {
+  display: block;
+  width: 100%;
+  /* 40 to grab, 26 to see: what comes next lies over the rest */
+  height: 40px;
+  margin-bottom: -14px;
+  padding-bottom: 14px;
+  touch-action: none;
+}
+.sheet .handle::after {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 5px;
+  margin: 0 auto;
+  border-radius: 3px;
+  background: var(--line);
+}
+.sheet-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  margin-bottom: var(--s3);
+}
+
+/* Says what happened, with a way back */
+.toast {
+  position: fixed;
+  z-index: 20;
+  left: 50%;
+  bottom: calc(var(--bottom) + var(--bar) + 14px);
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  min-height: 52px;
+  max-width: calc(100% - 32px);
+  padding: 6px 8px 6px 18px;
+  border-radius: 26px;
+  background: var(--act);
+  color: var(--on-act);
+  font-size: 15px;
+  font-weight: 540;
+  white-space: nowrap;
+  box-shadow: var(--shadow-float);
+  animation: rise var(--move) var(--spring) both;
+}
+/* A sheet needs its place at the bottom, so the message stands above it */
+main:has(.sheet) ~ [role="status"] .toast {
+  top: var(--top);
+  bottom: auto;
+}
+.toast button {
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 20px;
+  background: rgb(128 132 145 / 0.32);
+  font-weight: 620;
+}
+
+/* Number pad */
+.pad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--s2);
+}
+.pad button {
+  height: var(--key);
+  border-radius: var(--r-key);
+  background: var(--well);
+  display: grid;
+  place-items: center;
+  font-size: 29px;
+  font-weight: 440;
+  font-stretch: 125%;
+  transition: background var(--quick);
+  touch-action: manipulation;
+}
+.pad button:active {
+  background: var(--line);
+}
+
+/* Nothing here yet */
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--s3);
+  padding: 56px 24px;
+  text-align: center;
+  text-wrap: balance;
+}

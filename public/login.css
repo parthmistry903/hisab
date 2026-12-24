@@ -1,0 +1,16 @@
+@font-face { font-family: Anek; src: url("/fonts/anek.woff2") format("woff2"); font-weight: 100 800; font-stretch: 75% 125%; font-display: block; }
+* { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; }
+html { background: #eff0f4; color: #0d0f14; font: 440 16.5px / 1.35 Anek, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+form { max-width: 430px; min-height: 100dvh; margin: 0 auto; padding: max(env(safe-area-inset-top), 14px) 16px max(env(safe-area-inset-bottom), 14px); display: flex; flex-direction: column; }
+form::before { content: ""; flex: 1; min-height: 200px; margin-bottom: 28px; border-radius: 36px; background: #123aa8 url("/silk/calm.webp") 30% 40% / cover; box-shadow: 0 22px 44px -22px rgb(26 75 224 / 0.45); }
+img { position: absolute; margin: 24px; border-radius: 20px; box-shadow: 0 8px 24px rgb(0 0 0 / 0.25); }
+label { color: #5a5e6a; font-size: 15px; font-weight: 460; padding: 0 6px 8px; }
+input:not(.hide) { width: 100%; height: 60px; border: 0; border-radius: 22px; padding: 0 20px; background: #fff; color: inherit; font: 520 20px Anek, system-ui, sans-serif; }
+:focus-visible { outline: 2px solid #1a4be0; outline-offset: 2px; }
+.hide { position: absolute; opacity: 0; pointer-events: none; width: 1px; }
+p { min-height: 24px; margin: 10px 6px 14px; }
+button { width: 100%; height: 58px; border: 0; border-radius: 29px; background: #0d0f14; color: #fff; font: 600 17px Anek, system-ui, sans-serif; }
+button:active { transform: scale(0.965); }
+/* Only in a normal tab of a phone. The saved app has its own login */
+.tab { display: none; margin-bottom: 0; padding-top: 6px; color: #5a5e6a; font-size: 15px; text-align: center; text-wrap: balance; }
+@media (display-mode: browser) and (pointer: coarse) { .tab { display: block; } }

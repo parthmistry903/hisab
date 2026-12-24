@@ -1,0 +1,29 @@
+.both {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3) var(--s6);
+}
+.both > div {
+  flex: 1 0 max-content;
+  min-width: 42%;
+  display: grid;
+  gap: var(--s1);
+}
+.both .num {
+  font-size: 28px;
+}
+.card.below {
+  margin-top: var(--s3);
+}
+.friend-acts {
+  display: grid;
+  gap: var(--s2);
+  padding-bottom: var(--s5);
+}
+.friend-acts[data-two="true"] {
+  grid-template-columns: 1fr 1fr;
+}
+.friend-acts .soft {
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+}

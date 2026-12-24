@@ -1,0 +1,149 @@
+.settings .item {
+  min-height: 62px;
+}
+.settings .item + .item::before {
+  left: 48px;
+}
+.group-head {
+  padding: var(--s6) var(--s1) var(--s3);
+}
+.top + .group-head {
+  padding-top: var(--s2);
+}
+.set-value {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 15.5px;
+  font-weight: 540;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.look-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  min-height: 68px;
+}
+.look-row .line {
+  gap: var(--s3);
+}
+.look-row .segment {
+  width: 208px;
+}
+.look-row .segment > button {
+  font-size: 14px;
+}
+.look-row + .item::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 48px;
+  right: 0;
+  height: 1px;
+  background: var(--line);
+}
+.month-days {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: var(--s2);
+}
+.month-days button {
+  height: 48px;
+  border-radius: var(--r-disc);
+  background: var(--well);
+  text-align: center;
+  font-weight: 560;
+  font-stretch: 112%;
+}
+.month-days [aria-pressed="true"] {
+  background: var(--act);
+  color: var(--on-act);
+}
+.center {
+  text-align: center;
+}
+.read-in {
+  padding-top: var(--s1);
+}
+/* A category */
+.cat-big {
+  display: grid;
+  place-items: center;
+  padding: var(--s2) 0 var(--s3);
+}
+.cat-big .disc {
+  width: 84px;
+  height: 84px;
+  border-radius: 28px;
+}
+.hues {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  justify-items: center;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.hues button {
+  width: 38px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  color: oklch(var(--glyph-l) var(--glyph-c) var(--h));
+  position: relative;
+}
+.hues button::before {
+  content: "";
+  position: absolute;
+  inset: 5px 2px;
+  border-radius: 50%;
+  background: oklch(var(--disc-l) var(--disc-c) var(--h));
+}
+.hues [aria-checked="true"]::before {
+  box-shadow: 0 0 0 2px var(--ink);
+}
+.hues svg {
+  position: relative;
+}
+.hide-words {
+  display: grid;
+  gap: 2px;
+}
+.screen > .segment {
+  margin-top: var(--s3);
+}
+/* Reminders */
+.which {
+  margin-top: var(--s3);
+  transition: opacity var(--quick);
+}
+.which.off {
+  opacity: 0.45;
+}
+.which .item::before,
+.which .field::before {
+  left: 0;
+}
+.why {
+  padding: 12px 6px 0;
+}
+.evening {
+  min-height: 60px;
+}
+.evening::before {
+  content: none;
+}
+.test-act {
+  padding-top: 0;
+}
+/* Under the last group: the one honest line of the version without a server */
+.only-here {
+  padding: var(--s4) var(--s1) 0;
+}
+.only-here a {
+  color: var(--ink);
+  font-weight: 560;
+}

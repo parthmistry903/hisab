@@ -1,0 +1,273 @@
+/* One whole in parts */
+.whole {
+  display: flex;
+  gap: 2px;
+  height: 32px;
+}
+.whole > i {
+  border-radius: 6px;
+  min-width: 6px;
+  display: grid;
+  align-items: center;
+  padding-left: 9px;
+  font-style: normal;
+  font-size: 14px;
+  font-weight: 620;
+  overflow: hidden;
+  color: #fff;
+}
+.whole > i:first-child {
+  border-radius: 14px 6px 6px 14px;
+}
+.whole > i:last-child {
+  border-radius: 6px 14px 14px 6px;
+}
+.whole > i:only-child {
+  border-radius: 14px;
+}
+.whole-1 {
+  background: #12349f;
+}
+.whole-2 {
+  background: #3f6cec;
+}
+.whole-3 {
+  background: #a9c2fb;
+  color: #0d1c4d !important;
+}
+.whole-4 {
+  background: var(--line);
+  color: var(--ink) !important;
+}
+.swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+  flex: none;
+}
+.parts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 16px;
+}
+.parts > div {
+  display: grid;
+  grid-template-columns: 12px 1fr;
+  gap: 1px 9px;
+  align-items: center;
+}
+.parts .sum {
+  grid-column: 2;
+}
+.limit {
+  display: grid;
+  gap: 10px;
+  padding: 13px 0;
+  width: 100%;
+}
+.limit + .limit {
+  border-top: 1px solid var(--line);
+}
+.goal {
+  display: grid;
+  gap: 14px;
+}
+.when {
+  width: 46px;
+  height: 50px;
+  border-radius: 15px;
+  background: var(--well);
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  flex: none;
+  line-height: 1.05;
+}
+.when b {
+  font-size: 18px;
+  font-weight: 640;
+  font-stretch: 108%;
+}
+.when small {
+  font-size: 14px;
+  font-weight: 540;
+  color: var(--ink-2);
+}
+.limit .ink {
+  color: var(--ink);
+}
+.limit .label {
+  flex: none;
+}
+.limits-list {
+  padding-top: 7px;
+  padding-bottom: 7px;
+}
+.more-than {
+  font-size: 15px;
+  font-weight: 600;
+  margin: -4px 0;
+}
+.explain {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--s4) var(--s3);
+}
+.explain .body {
+  font-size: 15.5px;
+}
+.explain .pill {
+  grid-column: 2;
+  justify-self: start;
+}
+.all {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 44px;
+  padding: 0 6px;
+}
+.goal-words {
+  display: grid;
+  gap: 2px;
+}
+.percent {
+  font-size: 24px;
+}
+.below {
+  margin-top: var(--s3);
+}
+.sheet-hint {
+  display: flex;
+  justify-content: center;
+  margin: -6px 0 var(--s4);
+}
+/* A page that is a form */
+.form-big {
+  display: grid;
+  justify-items: center;
+  gap: var(--s2);
+  width: 100%;
+  padding: 10px 0 22px;
+}
+.form-big .none {
+  color: var(--ink-3);
+}
+.after {
+  padding: 12px 6px var(--s5);
+}
+.to-remind {
+  display: block;
+  min-height: 40px;
+  font-weight: 560;
+  color: var(--ink);
+}
+.with-act {
+  padding-bottom: calc(var(--bottom) + 96px);
+}
+.act-foot {
+  position: fixed;
+  z-index: 4;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: var(--wide);
+  padding: 24px var(--side) calc(var(--bottom) + 4px);
+  background: linear-gradient(to top, var(--page) 78%, transparent);
+}
+.act-foot .act:disabled {
+  opacity: 1;
+  background: var(--line);
+  color: var(--ink-2);
+}
+.last-acts {
+  gap: var(--s2);
+  padding-top: var(--s8);
+}
+.last-acts .act.soft {
+  background: var(--card);
+}
+.last-acts .label {
+  text-align: center;
+  padding-top: var(--s1);
+}
+.how-often {
+  display: grid;
+  gap: var(--s5);
+  justify-items: stretch;
+}
+.how-often .stepper {
+  justify-content: space-between;
+}
+.how-often .label {
+  text-align: center;
+}
+.icon-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: var(--s2);
+  padding-bottom: var(--s2);
+}
+.icon-grid button {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-disc);
+  background: var(--well);
+}
+.icon-grid [aria-pressed="true"] {
+  background: var(--act);
+  color: var(--on-act);
+}
+/* A bill with its "paid" button */
+.due-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.due-row .item {
+  flex: 1;
+  min-width: 0;
+}
+.due-row + .due-row::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 58px;
+  right: 0;
+  height: 1px;
+  background: var(--line);
+}
+.paid {
+  width: var(--tap);
+  height: var(--tap);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex: none;
+  background: var(--well);
+}
+.maybe-sub {
+  margin-top: var(--s3);
+  padding-top: 10px;
+}
+.maybe-sub .line {
+  padding-top: var(--s1);
+}
+.goal-way {
+  display: grid;
+  gap: 3px;
+  padding-top: 2px;
+}
+.goal-acts {
+  gap: var(--s2);
+  padding: var(--s4) 0 var(--s1);
+}
+.goal-acts .act.soft {
+  background: var(--card);
+}
+.row-icon {
+  display: inline-flex;
+}

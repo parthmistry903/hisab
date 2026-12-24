@@ -1,0 +1,97 @@
+.day-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 22px 6px 10px;
+}
+.day-head .row {
+  font-weight: 600;
+}
+.day-head .sum {
+  font-size: 15px;
+  color: var(--ink-2);
+  font-weight: 540;
+}
+.find {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 50px;
+  padding: 0 16px;
+  border-radius: var(--r-full);
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+  margin-bottom: var(--s3);
+  color: var(--ink-2);
+}
+.find input {
+  height: 100%;
+  color: var(--ink);
+  font-weight: 480;
+}
+.find .clear {
+  display: grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  margin-right: -14px;
+  flex: none;
+}
+.found {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  padding: 14px 6px 0;
+}
+.found .more {
+  font-size: 14.5px;
+  font-weight: 540;
+  padding: 12px 4px;
+  margin: -12px -4px;
+  white-space: nowrap;
+}
+.wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  padding: 2px 0 var(--s4);
+}
+.fields {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+.segment + .fields,
+.goal-acts + .fields,
+.fields + .fields {
+  margin-top: var(--s3);
+}
+.sheet > .label.group {
+  padding: 4px 0 var(--s2);
+}
+.one-big {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 6px 0 26px;
+  text-align: center;
+}
+.one-big > button {
+  max-width: 100%;
+  padding: 0 8px;
+}
+.one-act {
+  padding-top: var(--s5);
+}
+.one-act .act {
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+}
+.two-lines {
+  display: grid;
+  gap: 2px;
+}
+.months {
+  margin: 0 calc(var(--pad) * -1);
+  padding: 2px var(--pad);
+}

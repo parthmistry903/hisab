@@ -1,0 +1,97 @@
+/* A sheet stands on the keyboard of the phone, see device/keyboard.ts */
+.sheet {
+  bottom: var(--keyboard, 0px);
+  max-height: calc(100dvh - var(--top) - 12px - var(--keyboard, 0px));
+}
+.choices .group {
+  padding: var(--s4) 0 var(--s1);
+}
+.choices .group .more {
+  font-size: 14.5px;
+  font-weight: 540;
+  padding: 12px 4px;
+  margin: -12px -4px;
+}
+.quick-days {
+  padding-bottom: var(--s2);
+}
+.new-friend {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  padding: var(--s1) 0 var(--s2);
+}
+.new-friend[data-on="false"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.new-friend .find,
+.line-over .find {
+  flex: 1;
+  margin: 0;
+  background: var(--well);
+  box-shadow: none;
+}
+.new-friend .act.short,
+.line-over .act.short {
+  height: 50px;
+}
+.line-over {
+  position: fixed;
+  z-index: 13;
+  inset: 0;
+  max-width: var(--wide);
+  margin: 0 auto;
+  padding: calc(var(--top) + 2px) var(--side) 0;
+  background: var(--card);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--quick);
+}
+.line-over[data-on="true"] {
+  opacity: 1;
+  pointer-events: auto;
+}
+.line-over .choices {
+  padding-top: var(--s2);
+}
+.line-over .item {
+  min-height: 60px;
+}
+.line-over .item + .item::before {
+  left: 48px;
+}
+/* The ring belongs around the whole field */
+.find input:focus-visible {
+  outline: none;
+}
+.find:has(:focus-visible) {
+  outline: 2px solid var(--calm);
+  outline-offset: 0;
+}
+.time > .label {
+  width: auto;
+  flex: 1;
+}
+.time input {
+  width: auto;
+  min-height: var(--tap);
+  padding: 0 14px;
+  border-radius: var(--r-full);
+  background: var(--well);
+}
+.acc-pills {
+  justify-content: safe center;
+  margin: 0 calc(var(--pad) * -1) var(--s4);
+  padding: 2px var(--pad);
+}
+/* A sheet with a pad and two buttons fits on the low phone too */
+@media (max-height: 740px) {
+  .sheet {
+    --key: 47px;
+  }
+  .sheet-big {
+    padding: 0 0 var(--s4);
+  }
+}

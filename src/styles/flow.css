@@ -1,0 +1,84 @@
+.flow {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  max-width: var(--wide);
+  margin: 0 auto;
+  padding: calc(var(--top) + 6px) var(--side) calc(var(--bottom) + 4px);
+}
+.flow .silk {
+  padding-bottom: 26px;
+}
+.way {
+  counter-reset: way;
+}
+.way .item {
+  min-height: 72px;
+}
+.foot {
+  margin-top: auto;
+  display: grid;
+  gap: var(--s2);
+  padding-top: var(--s4);
+}
+.flow > .top {
+  margin-bottom: 0;
+}
+.flow .beside {
+  width: var(--round);
+}
+.flow .live {
+  align-items: baseline;
+  margin-top: 6px;
+}
+.flow .live + .label {
+  padding-top: 4px;
+}
+.came .xl {
+  font-size: var(--fit);
+  line-height: 66px;
+}
+/* The one thing to press on the silk */
+.silk-act {
+  flex: none;
+  height: var(--tap);
+  padding: 0 18px;
+  border-radius: var(--r-full);
+  background: #fff;
+  color: var(--silk-flat);
+  font-size: 15px;
+  font-weight: 620;
+}
+.set-aside {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s3);
+  padding: 14px 0;
+}
+.set-aside + .set-aside {
+  border-top: 1px solid var(--line);
+}
+.set-aside > .grow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+  min-height: var(--tap);
+}
+.set-aside .row {
+  min-width: 0;
+}
+.set-aside .stepper > span {
+  min-width: 78px;
+}
+.typed {
+  display: grid;
+  place-items: center;
+  min-height: var(--tap);
+  min-width: 78px;
+}
+.paid-already {
+  border-top: 1px solid var(--line);
+  min-height: 56px;
+}

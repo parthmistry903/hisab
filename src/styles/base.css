@@ -1,0 +1,208 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+html {
+  background: var(--page);
+  color: var(--ink);
+  font:
+    440 16.5px / 1.35 Anek,
+    system-ui,
+    sans-serif;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  touch-action: manipulation;
+  overscroll-behavior: none;
+}
+body {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+svg {
+  display: block;
+  overflow: visible;
+}
+button,
+a {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  text-align: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+button {
+  transition:
+    transform var(--quick) var(--out),
+    opacity var(--quick);
+}
+button:active,
+.press:active {
+  transform: scale(0.965);
+}
+button:disabled {
+  opacity: 0.35;
+  pointer-events: none;
+}
+:focus {
+  outline: none;
+}
+:focus-visible {
+  outline: 2px solid var(--calm);
+  outline-offset: 2px;
+}
+input,
+textarea {
+  font:
+    520 17px / 1.35 Anek,
+    system-ui,
+    sans-serif;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  min-width: 0;
+  width: 100%;
+  -webkit-user-select: text;
+  user-select: text;
+}
+input::placeholder,
+textarea::placeholder {
+  color: var(--ink-2);
+  opacity: 1;
+  font-weight: 430;
+}
+/* No single word alone on the last line */
+p {
+  text-wrap: pretty;
+}
+ul {
+  padding: 0;
+  list-style: none;
+}
+h1,
+h2,
+h3 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.screen {
+  position: relative;
+  max-width: var(--wide);
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: calc(var(--top) + 6px) var(--side) calc(var(--bottom) + 32px);
+  overflow-x: clip;
+}
+.screen.with-tabs {
+  padding-bottom: calc(var(--bottom) + var(--bar) + 36px);
+}
+@media (min-width: 481px) {
+  :root {
+    --wide: 430px;
+  }
+}
+.stack {
+  display: grid;
+  gap: var(--s3);
+}
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s3);
+}
+.between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+}
+.line {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+}
+.grow {
+  flex: 1;
+  min-width: 0;
+}
+.cut {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ink-2 {
+  color: var(--ink-2);
+}
+.in {
+  color: var(--in);
+}
+.calm {
+  color: var(--calm);
+}
+.careful {
+  color: var(--careful);
+}
+.over {
+  color: var(--over);
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@keyframes up {
+  from {
+    transform: translateY(100%);
+  }
+}
+/* Only fades are left */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    /* 0 and not 1 ms: Safari starts a transition on every element that inherits a colour, and leaves some in the old one */
+    transition-duration: 0s !important;
+  }
+  .shade,
+  .sheet,
+  .toast,
+  .adding:not(.leaving),
+  .silk-old {
+    animation-duration: 160ms !important;
+  }
+  .sheet,
+  .toast,
+  .adding:not(.leaving) {
+    animation-name: fade !important;
+  }
+}
+/* In the frame there is no real edge of a phone, so the island needs the room of one */
+[data-framed] {
+  --top: 58px;
+  --bottom: 26px;
+  scrollbar-width: none;
+}

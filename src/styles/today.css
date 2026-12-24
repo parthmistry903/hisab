@@ -1,0 +1,234 @@
+/* The silk card */
+.silk {
+  position: relative;
+  isolation: isolate;
+  border-radius: var(--r-hero);
+  padding: 22px 22px 20px;
+  color: #fff;
+  background: var(--silk-flat) var(--silk) 30% 40% / cover;
+  box-shadow: 0 22px 44px -22px var(--glow);
+  transition: box-shadow var(--slow);
+  overflow: hidden;
+}
+.silk .label,
+.silk .tiny {
+  color: rgb(255 255 255 / 0.86);
+}
+.silk .hero,
+.silk .xl {
+  display: block;
+  margin: 18px 0 14px -3px;
+}
+/* The size comes from the width of the card. The line stays as high, so nothing below it moves */
+.silk .hero {
+  font-size: var(--fit);
+  line-height: 85px;
+}
+.silk .body {
+  text-wrap: balance;
+  font-weight: 500;
+  color: rgb(255 255 255 / 0.94);
+}
+.silk-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: var(--r-full);
+  font-size: 14px;
+  font-weight: 600;
+  background: rgb(0 0 0 / 0.22);
+}
+/* His month, one mark for each day */
+.strip {
+  margin-top: 26px;
+  touch-action: pan-y;
+}
+.strip .past {
+  fill: rgb(255 255 255 / 0.5);
+}
+.strip .now {
+  fill: #fff;
+}
+.strip .ahead {
+  fill: rgb(255 255 255 / 0.42);
+}
+.strip .bill {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.75;
+}
+.strip .even {
+  stroke: rgb(255 255 255 / 0.62);
+  stroke-width: 1.5;
+  stroke-dasharray: 1 5;
+  stroke-linecap: round;
+}
+.strip-foot {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+.hello {
+  display: grid;
+  gap: 1px;
+}
+.quick {
+  margin-top: var(--s4);
+}
+.quick .pill {
+  height: 48px;
+  padding: 0 16px 0 8px;
+  gap: 10px;
+}
+.quick .pill .disc {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+}
+.quick .pill .sum {
+  font-size: 15px;
+}
+.ask {
+  margin-top: var(--s3);
+  display: grid;
+  gap: var(--s4);
+}
+.ask .item {
+  min-height: 44px;
+}
+.tile {
+  background: var(--card);
+  border-radius: var(--r-tile);
+  padding: 16px;
+  box-shadow: var(--shadow-card);
+  display: grid;
+  gap: 14px;
+  width: 100%;
+}
+.tile .between {
+  align-items: flex-start;
+}
+.strip .on,
+.strip .bill.on {
+  fill: #fff;
+}
+.strip-foot.held {
+  justify-content: flex-start;
+  color: #fff;
+  font-weight: 600;
+}
+.tile-words {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.tile-words .label {
+  display: block;
+}
+/* Flat, not silk: there is only one silk on a screen */
+.plan-card {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  width: 100%;
+  margin-top: var(--s3);
+  padding: 18px var(--pad);
+  border-radius: var(--r-card);
+  background: var(--silk-flat);
+  color: #fff;
+}
+.plan-card .grow {
+  display: grid;
+  gap: 3px;
+}
+.plan-card .label {
+  text-wrap: balance;
+  color: rgb(255 255 255 / 0.86);
+}
+.first {
+  margin-top: var(--s3);
+}
+.first .empty {
+  padding: 24px 12px;
+}
+.nothing {
+  padding: var(--s6) var(--s1) 0;
+}
+/* One big amount with its words, on top of a sheet */
+.sheet-big {
+  display: grid;
+  justify-items: center;
+  gap: var(--s2);
+  padding: 4px 0 var(--s5);
+}
+.sheet-big .none {
+  color: var(--ink-3);
+}
+.sheet-acts {
+  display: grid;
+  gap: var(--s2);
+  padding-top: var(--s4);
+}
+
+/* The cloth of the mood before, over the new one and under the words */
+.silk-old {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--silk-flat) var(--silk) 30% 40% / cover;
+  animation: gone var(--slow) var(--out) both;
+}
+@keyframes gone {
+  to {
+    opacity: 0;
+  }
+}
+/* One after the other, 500 ms in all */
+.strip.grow :is(.past, .now) {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: grow-up 260ms var(--out) calc(var(--i) * 8ms) both;
+}
+@keyframes grow-up {
+  from {
+    transform: scaleY(0);
+  }
+}
+/* A number whose digits roll */
+.roll {
+  display: block;
+  white-space: nowrap;
+}
+.place-of {
+  position: relative;
+  display: inline-block;
+  /* Cut above and below only: some digits are wider than their place */
+  clip-path: inset(0 -0.2em);
+}
+.place-of > span {
+  display: inline-block;
+}
+.leaving-sign {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+/* Only in Try */
+.try-card {
+  margin-top: var(--s3);
+  padding: var(--s4);
+  display: grid;
+  gap: var(--s3);
+}
+.try-card .shelf {
+  margin: 0 calc(-1 * var(--s4));
+  padding: 0 var(--s4);
+}
+.try-card .pill {
+  padding: 0 13px;
+}
+.try-card .act {
+  flex: none;
+}

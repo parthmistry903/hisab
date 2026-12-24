@@ -1,0 +1,71 @@
+/* The page around the phone, only on a wide screen and only in the version without a server */
+.stage {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: auto minmax(0, 460px);
+  align-items: center;
+  justify-content: center;
+  gap: clamp(48px, 8vw, 128px);
+  padding: 32px;
+}
+.phone {
+  --edge: 11px;
+  position: relative;
+  width: calc(402px + 2 * var(--edge));
+  height: min(calc(874px + 2 * var(--edge)), calc(100dvh - 64px));
+  padding: var(--edge);
+  border-radius: 66px;
+  background: #0b0c0f;
+  box-shadow:
+    inset 0 0 0 1.5px #3b3e46,
+    0 40px 80px -36px rgb(13 15 20 / 0.45);
+}
+.phone iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 55px;
+  background: var(--page);
+}
+.island {
+  position: absolute;
+  top: calc(var(--edge) + 14px);
+  left: 50%;
+  width: 122px;
+  height: 36px;
+  margin-left: -61px;
+  border-radius: 18px;
+  background: #000;
+  pointer-events: none;
+}
+.stage-words {
+  display: grid;
+  gap: 20px;
+  justify-items: start;
+}
+.stage h1 {
+  font-size: clamp(40px, 4.4vw, 60px);
+  line-height: 1.04;
+  font-weight: 560;
+  font-stretch: 120%;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.stage p {
+  font-size: 20px;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+.stage-acts {
+  display: flex;
+  gap: 10px;
+  padding-top: 8px;
+}
+.stage-acts .act {
+  width: auto;
+  padding: 0 28px;
+}
+.stage-acts .act.soft {
+  background: var(--card);
+}

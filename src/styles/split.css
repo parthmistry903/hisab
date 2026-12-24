@@ -1,0 +1,75 @@
+.split-who {
+  display: flex;
+  gap: 18px;
+  justify-content: safe center;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin: 0 calc(var(--pad) * -1);
+  padding: 6px var(--pad) 14px;
+}
+.split-who button {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  flex: none;
+  max-width: 78px;
+  font-size: 14px;
+  font-weight: 540;
+}
+.split-who .cut {
+  max-width: 100%;
+}
+.split-who .owes {
+  margin-top: -5px;
+  font-stretch: 112%;
+  color: var(--ink-2);
+}
+.split-who button[data-at="true"] .owes {
+  color: var(--ink);
+}
+.split-who .disc {
+  width: 60px;
+  height: 60px;
+  font-size: 21px;
+}
+.split-who button[aria-pressed="true"] .disc {
+  box-shadow:
+    0 0 0 3px var(--card),
+    0 0 0 5.5px var(--act);
+}
+/* While amounts are typed the ring shows whose amount it is */
+.split-who[data-how="own"] button[data-at="false"] .disc {
+  box-shadow: none;
+}
+.split-who button[aria-pressed="false"] {
+  opacity: 0.45;
+}
+.split-rows {
+  padding-top: var(--s2);
+}
+.split-big {
+  display: grid;
+  justify-items: center;
+  padding: var(--s5) 0 0;
+}
+.split-says {
+  padding: 14px 0 0;
+}
+.split-says + .pad {
+  margin-top: 14px;
+}
+@media (max-height: 740px) {
+  .sheet:has(.split-who) {
+    --key: 46px;
+  }
+  .split-who .disc {
+    width: 52px;
+    height: 52px;
+  }
+  .split-big {
+    padding-top: 10px;
+  }
+  .split-big .xl {
+    font-size: 48px;
+  }
+}

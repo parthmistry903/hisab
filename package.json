@@ -1,0 +1,41 @@
+{
+  "name": "hisab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.ts",
+    "types": "tsc --noEmit",
+    "lint": "biome check .",
+    "fix": "biome check --write .",
+    "test": "node scripts/config.ts && node --test 'tests/money/*.test.ts' 'tests/data/*.test.ts' 'tests/server/*.test.ts' 'tests/setup/*.test.ts'",
+    "check": "node scripts/check.ts",
+    "e2e": "node scripts/turn.ts node_modules/.bin/playwright test",
+    "shots": "node scripts/turn.ts node scripts/shots.ts",
+    "land": "node scripts/land.ts",
+    "build": "vite build",
+    "public": "node scripts/node.js && node scripts/public.ts",
+    "backup": "node scripts/backup.ts",
+    "deploy": "node scripts/deploy.ts",
+    "setup": "node scripts/node.js && node scripts/setup.ts",
+    "password": "node scripts/node.js && node scripts/setup.ts --password",
+    "update": "node scripts/node.js && node scripts/update.ts"
+  },
+  "dependencies": {
+    "@preact/signals": "2.12.0",
+    "preact": "11.3.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.12",
+    "@cloudflare/workers-types": "5.20261217.1",
+    "@playwright/test": "1.66.1",
+    "@preact/preset-vite": "2.10.6",
+    "@types/node": "26.0.0",
+    "typescript": "7.1.2",
+    "vite": "8.4.6",
+    "wrangler": "4.177.0"
+  }
+}

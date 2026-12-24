@@ -1,0 +1,17 @@
+.under-card {
+  padding: 10px 6px 0;
+}
+.section > .sum {
+  color: var(--ink-2);
+  font-size: 16px;
+}
+.tag.ghost {
+  visibility: hidden;
+}
+.flow .one-big {
+  width: 100%;
+  padding-top: var(--s6);
+}
+.one-big .none {
+  color: var(--ink-3);
+}

@@ -1,0 +1,348 @@
+.month {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  background: var(--card);
+  border-radius: var(--r-full);
+  box-shadow: var(--shadow-card);
+  height: 46px;
+  padding: 0 4px;
+  font-weight: 600;
+  font-size: 15px;
+}
+.month button {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+}
+.chart-card {
+  display: grid;
+  gap: var(--s4);
+}
+.chart-card + .chart-card {
+  margin-top: var(--s3);
+}
+.chart-card > div > .between {
+  flex-wrap: wrap;
+  row-gap: 6px;
+}
+.chart text {
+  font: 520 14px Anek;
+  fill: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.chart .grid {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.chart .now {
+  fill: none;
+  stroke: var(--mark);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.chart .wash {
+  fill: var(--mark);
+  opacity: 0.1;
+}
+.chart .old {
+  fill: none;
+  stroke: var(--before);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.chart .end {
+  fill: var(--mark);
+  stroke: var(--card);
+  stroke-width: 2.5;
+}
+.chart .end-old {
+  fill: var(--before);
+  stroke: var(--card);
+  stroke-width: 2;
+}
+.chart .col {
+  fill: var(--mark);
+}
+.chart .col-old {
+  fill: var(--before);
+}
+.key {
+  display: flex;
+  gap: 16px;
+}
+.key span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14.5px;
+  font-weight: 520;
+  color: var(--ink-2);
+}
+.key i {
+  width: 14px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--mark);
+}
+.key .old {
+  background: var(--before);
+}
+/* Where it went */
+.rank {
+  display: grid;
+  gap: 4px;
+}
+.rank button {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 0 12px;
+  align-items: center;
+  width: 100%;
+  padding: 8px 0;
+}
+.rank .disc {
+  grid-row: span 2;
+}
+.rank .bar {
+  height: 8px;
+  position: relative;
+  margin-top: 7px;
+}
+.rank .bar > i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--mark);
+  border-radius: 2px 4px 4px 2px;
+  min-width: 4px;
+}
+.rank .bar > b {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  background: var(--ink);
+  border-radius: 1px;
+  box-shadow: 0 0 0 1.5px var(--card);
+}
+/* Calendar */
+.heat {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+}
+.heat > span {
+  text-align: center;
+  font-size: 14px;
+  font-weight: 520;
+  color: var(--ink-2);
+  padding-bottom: 2px;
+}
+.heat button {
+  aspect-ratio: 1;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  font-weight: 580;
+  font-variant-numeric: tabular-nums;
+  background: var(--well);
+  color: var(--ink-2);
+}
+.heat [data-level="1"] {
+  background: var(--heat-1);
+  color: var(--heat-ink-low);
+}
+.heat [data-level="2"] {
+  background: var(--heat-2);
+  color: var(--heat-ink-low);
+}
+.heat [data-level="3"] {
+  background: var(--heat-3);
+  color: var(--heat-ink-high);
+}
+.heat [data-level="4"] {
+  background: var(--heat-4);
+  color: var(--heat-ink-high);
+}
+.heat .future {
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.heat .today {
+  box-shadow:
+    0 0 0 2px var(--card),
+    0 0 0 4px var(--ink);
+}
+:root {
+  --heat-1: #dbe5fd;
+  --heat-2: #a9c2fb;
+  --heat-3: #3f6cec;
+  --heat-4: #12349f;
+  --heat-ink-low: #0d1c4d;
+  --heat-ink-high: #ffffff;
+}
+:root[data-look="dark"] {
+  --heat-1: #1b2747;
+  --heat-2: #28408a;
+  --heat-3: #6f97ff;
+  --heat-4: #bfd1ff;
+  --heat-ink-low: #dfe7ff;
+  --heat-ink-high: #0a1331;
+}
+.month > span {
+  white-space: nowrap;
+}
+.chart.hold {
+  touch-action: pan-y;
+}
+/* A number that lies on lines */
+.chart .halo {
+  paint-order: stroke;
+  stroke: var(--card);
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+.chart .at {
+  stroke: var(--ink-3);
+  stroke-width: 1;
+}
+.chart .here,
+.chart .kept {
+  fill: var(--ink);
+}
+.chart .kept,
+.chart .minus {
+  font-weight: 620;
+}
+.chart .minus {
+  fill: var(--over);
+}
+.key .right {
+  margin-left: auto;
+}
+.rank .row,
+.rank .sum {
+  font-size: 16px;
+}
+/* The mark of last month, in words */
+.tick {
+  width: 2px;
+  height: 14px;
+  background: var(--ink);
+}
+.limits-card {
+  gap: var(--s1);
+  padding-bottom: 7px;
+}
+.heat .chosen {
+  box-shadow:
+    0 0 0 2px var(--card),
+    0 0 0 4px var(--mark);
+}
+.one-day {
+  display: grid;
+  border-top: 1px solid var(--line);
+  padding-top: var(--s4);
+}
+.one-day > .body {
+  padding-top: var(--s1);
+}
+/* A tap on a month: the buttons lie over the drawing */
+.cols {
+  position: relative;
+}
+.cols-tap {
+  position: absolute;
+  inset: 0;
+  display: flex;
+}
+.cols-tap button {
+  border-radius: 12px;
+}
+.cols-tap button:active {
+  transform: none;
+  background: rgb(128 132 145 / 0.12);
+}
+.year {
+  margin-top: 6px;
+}
+.names .field {
+  min-height: 48px;
+}
+.names .field > .times {
+  width: auto;
+}
+/* The numbers behind a chart. Quiet until he wants them */
+.as-list {
+  margin: -10px 0 -12px;
+}
+.as-list > button {
+  min-height: 40px;
+  font-size: 14px;
+  font-weight: 540;
+  color: var(--ink-2);
+}
+.as-list table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 4px 0 10px;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.as-list th,
+.as-list td {
+  padding: 9px 0 9px 8px;
+  text-align: right;
+  font-weight: 520;
+  border-top: 1px solid var(--line);
+}
+.as-list th:first-child {
+  text-align: left;
+  padding-left: 0;
+}
+.as-list thead th {
+  border-top: 0;
+  font-size: 14px;
+  color: var(--ink-2);
+  vertical-align: bottom;
+}
+
+/* The first time on the screen: lines draw themselves, bars grow. 500 ms in all */
+@media (prefers-reduced-motion: no-preference) {
+  [data-draw] :is(.chart .now, .chart .old) {
+    stroke-dasharray: 1;
+    animation: draw 500ms var(--out) both;
+  }
+  [data-draw] :is(.chart .wash, .chart .end, .chart .end-old, .chart .halo) {
+    animation: fade 200ms 300ms both;
+  }
+  [data-draw] :is(.rank .bar > i, .meter > i) {
+    transform-origin: left;
+    animation: grow-right 500ms var(--out) both;
+  }
+  [data-draw] :is(.chart .col, .chart .col-old) {
+    transform-box: fill-box;
+    transform-origin: bottom;
+    animation: grow-up 500ms var(--out) both;
+  }
+  [data-draw="wait"] * {
+    animation-play-state: paused !important;
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes grow-right {
+  from {
+    transform: scaleX(0);
+  }
+}

@@ -1,0 +1,12 @@
+node_modules
+dist
+.wrangler
+.dev.vars
+.DS_Store
+.shots
+test-results
+playwright-report
+# Yours alone: the names of your own project. The two wrangler files are written from it
+hisab.config.json
+wrangler.jsonc
+.public

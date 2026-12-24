@@ -1,0 +1,255 @@
+.adding {
+  position: fixed;
+  z-index: 11;
+  inset: 0;
+  max-width: var(--wide);
+  margin: 0 auto;
+  background: var(--card);
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--top) + 2px) var(--side) calc(var(--bottom) + 2px);
+  /* A short way, so the pad is under his thumb at once */
+  animation: adding 240ms var(--out) both;
+}
+@keyframes adding {
+  from {
+    opacity: 0;
+    transform: translateY(14%);
+  }
+}
+.adding.leaving {
+  animation: down 200ms ease-in both;
+  pointer-events: none;
+}
+@keyframes down {
+  to {
+    transform: translateY(100%);
+  }
+}
+/* The message about the last one would lie on the pad. It comes back when he closes */
+.adding:not(.leaving) ~ [role="status"] .toast {
+  display: none;
+}
+/* Its sheets lie over it */
+.adding ~ .shade {
+  z-index: 12;
+}
+.adding > .top {
+  margin-bottom: 0;
+}
+.adding .kind {
+  width: 236px;
+}
+.adding .beside {
+  width: var(--round);
+}
+.adding .big {
+  flex: 1;
+  min-height: 84px;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+}
+/* What he types, on the pad of every screen */
+.typing {
+  display: flex;
+  align-items: baseline;
+}
+.typing.none {
+  color: var(--ink-3);
+}
+.typing .paise {
+  font-size: 0.56em;
+  opacity: 0.6;
+}
+.typing .pop {
+  animation: pop 120ms var(--out) both;
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.shake {
+  animation: shake 320ms ease-in-out;
+}
+@keyframes shake {
+  20%,
+  60% {
+    transform: translateX(-9px);
+  }
+  40%,
+  80% {
+    transform: translateX(9px);
+  }
+}
+.caret {
+  width: 3px;
+  height: 48px;
+  margin: 0 0 6px 6px;
+  border-radius: 2px;
+  background: var(--calm);
+  align-self: center;
+  animation: blink 1.1s steps(1) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+.details {
+  flex: none;
+  justify-content: safe center;
+  margin-bottom: 16px;
+}
+.details .name {
+  max-width: 120px;
+}
+.details .pill {
+  padding: 0 13px;
+}
+@media (max-width: 380px) {
+  .details {
+    gap: 6px;
+  }
+  .details .pill {
+    padding: 0 11px;
+    gap: 5px;
+  }
+}
+/* Tapping one saves at once */
+.where {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.where button {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  padding: 9px 2px 8px;
+  border-radius: var(--r-tile);
+  font-size: 14.5px;
+  font-weight: 540;
+}
+.where[data-one-line="true"] {
+  grid-template-columns: repeat(5, 1fr);
+}
+.where .place {
+  text-align: center;
+  line-height: 1.15;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.where button.likely {
+  background: var(--well);
+}
+.where .disc {
+  width: 50px;
+  height: 50px;
+  border-radius: 17px;
+}
+.where {
+  transition: opacity var(--quick);
+}
+.where[data-off="true"] {
+  opacity: 0.38;
+}
+/* Money he expects, ready with its amount */
+.offer {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  min-height: 56px;
+  padding: 0 16px 0 10px;
+  margin-bottom: var(--s2);
+  border-radius: var(--r-tile);
+  background: var(--well);
+}
+.moving {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.from-to {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s2);
+}
+.from-to .end {
+  display: grid;
+  justify-items: start;
+  gap: 3px;
+  min-width: 0;
+  padding: 12px 16px 13px;
+  border-radius: var(--r-tile);
+  background: var(--well);
+}
+.from-to .end:last-child {
+  padding-left: 34px;
+}
+.from-to .end .disc {
+  margin: 4px 0 3px;
+}
+.from-to .end .cut {
+  max-width: 100%;
+}
+.from-to .swap {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  margin: calc(var(--round) / -2);
+  box-shadow: 0 0 0 6px var(--card);
+}
+.from-to .swap:disabled {
+  opacity: 1;
+  color: var(--ink-3);
+}
+@media (max-height: 740px) {
+  .adding {
+    --key: 48px;
+  }
+  .where {
+    margin-bottom: 10px;
+  }
+  .where .disc {
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+  }
+  .where button {
+    padding: 6px 2px;
+    gap: 4px;
+  }
+  .details {
+    margin-bottom: 8px;
+  }
+  .offer {
+    min-height: 48px;
+  }
+  .adding:has(.offer) .big .xl {
+    font-size: 48px;
+  }
+  .from-to .end {
+    grid-template-columns: auto 1fr;
+    column-gap: 10px;
+    padding: 9px 12px 10px;
+  }
+  .from-to .end:last-child {
+    padding-left: 30px;
+  }
+  .from-to .end .label {
+    grid-column: 1 / 3;
+  }
+  .from-to .end .disc {
+    grid-row: span 2;
+    margin: 0;
+  }
+  .moving .act {
+    height: 52px;
+  }
+}
